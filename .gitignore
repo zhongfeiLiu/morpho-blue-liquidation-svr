@@ -1,0 +1,40 @@
+# Dependencies
+**/node_modules
+vendor/
+
+# Build
+**/dist
+
+# Cache
+.cache/
+.ponder
+
+# Env
+.env
+.env*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS
+.DS_Store
+
+# Tools
+.claude/settings.local.json
+
+# Isolated SVR signer state and local credentials (never the example template).
+.svr-state/
+.env.svr
+outputs/svr-atlas*/
+
+# Runtime / local state (never commit)
+.svr-state/
+outputs/
+ops/__pycache__/
+*.pyc
+.DS_Store
+contracts/atlas/out/
+contracts/atlas/cache/

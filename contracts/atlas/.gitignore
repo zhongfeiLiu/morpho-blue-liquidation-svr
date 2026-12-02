@@ -1,0 +1,7 @@
+/out/
+/cache/
+/broadcast/
+
+# Override the repository-wide vendor/ ignore: pinned, hash-checked dependencies are source.
+!/vendor/
+!/vendor/**

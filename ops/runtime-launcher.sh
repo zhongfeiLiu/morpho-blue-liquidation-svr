@@ -1,0 +1,23 @@
+#!/bin/zsh
+set -euo pipefail
+
+RUNTIME_ROOT="${LIQUIDATOR_RUNTIME_ROOT:-$HOME/Library/Application Support/MorphoBlueLiquidator}"
+
+# Reviewed deployment overlay: direct execution + receipt reports. Secret files remain unchanged.
+exec /usr/bin/env -i \
+  HOME="$HOME" \
+  PATH="/opt/homebrew/opt/node@22/bin:/usr/bin:/bin" \
+  LANG="en_US.UTF-8" \
+  LIQUIDATION_EXECUTION_MODE="direct" \
+  DIRECT_FAST_PATH=true \
+  DIRECT_ALLOW_GAS_LOSS=true \
+  DIRECT_FIXED_PATHS_8453='{"0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda":"0x4200000000000000000000000000000000000006000064833589fcd6edb6e08f4c7c32d4f71b54bda02913","0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836":"0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf0001f44200000000000000000000000000000000000006000064833589fcd6edb6e08f4c7c32d4f71b54bda02913","0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109":"0xcb585250f852c6c6bf90434ab21a00f02833a4af002710833589fcd6edb6e08f4c7c32d4f71b54bda02913","0x7dc02ff6c536b1d49d7fba770438d79f5bd1f1c78884629b7d1aaee19675782b":"0x311935cd80b76769bf2ecc9d8ab7635b2139cf82000bb8833589fcd6edb6e08f4c7c32d4f71b54bda02913"}' \
+  DIRECT_GAS_LIMIT="1500000" \
+  MIN_LIQUIDATION_REPAY_USD="1" \
+  POSITION_FAILURE_STATE_PATH="$RUNTIME_ROOT/position-failure-state.json" \
+  LIQUIDATION_REPORTS_ENABLED="true" \
+  LIQUIDATION_REPORTS_DIR="$RUNTIME_ROOT/liquidation-reports" \
+  LIQUIDATION_REPORTS_TELEGRAM_ENV_FILE="$RUNTIME_ROOT/telegram.env" \
+  /opt/homebrew/opt/node@22/bin/node \
+  --env-file="$RUNTIME_ROOT/.env" \
+  "$RUNTIME_ROOT/liquidator.cjs"

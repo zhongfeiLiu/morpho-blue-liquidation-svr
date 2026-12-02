@@ -1,0 +1,56 @@
+[
+  {
+    "repository": "FastLane-Labs/atlas",
+    "commit": "083dccd05a2c92e0e9cae90ac404504f741bc493",
+    "path": "src/contracts/solver/SolverBase.sol",
+    "sha256": "f38fb5333ec4859ee714faca7ae16701b532a868efb54f02463deb8f985a8b91"
+  },
+  {
+    "repository": "FastLane-Labs/atlas",
+    "commit": "083dccd05a2c92e0e9cae90ac404504f741bc493",
+    "path": "src/contracts/interfaces/IAtlas.sol",
+    "sha256": "2115a3e4963d6bc7e5decf776981ef913ab869d3fa7b37ec86a1263e3a7dced9"
+  },
+  {
+    "repository": "FastLane-Labs/atlas",
+    "commit": "083dccd05a2c92e0e9cae90ac404504f741bc493",
+    "path": "src/contracts/types/SolverOperation.sol",
+    "sha256": "6e6b3c69e9777d58995f9e39edcfc1c0949acaa386a2ad3be9d8cb4ffd600b7d"
+  },
+  {
+    "repository": "FastLane-Labs/atlas",
+    "commit": "083dccd05a2c92e0e9cae90ac404504f741bc493",
+    "path": "src/contracts/types/UserOperation.sol",
+    "sha256": "56435c30372189dec4b820a7b4cca09a5582577dec3d27fecf753422e2e6836e"
+  },
+  {
+    "repository": "FastLane-Labs/atlas",
+    "commit": "083dccd05a2c92e0e9cae90ac404504f741bc493",
+    "path": "src/contracts/types/DAppOperation.sol",
+    "sha256": "c0611bebca60df66c805d5d5df3fe5990a310077a5a676fa3d54547015a944ca"
+  },
+  {
+    "repository": "FastLane-Labs/atlas",
+    "commit": "083dccd05a2c92e0e9cae90ac404504f741bc493",
+    "path": "src/contracts/interfaces/ISolverContract.sol",
+    "sha256": "c9aca20265af03c69727b4d9cbacb0a28f0e1c6b395c1f4920a4f98137af0720"
+  },
+  {
+    "repository": "FastLane-Labs/atlas",
+    "commit": "083dccd05a2c92e0e9cae90ac404504f741bc493",
+    "path": "LICENSE",
+    "sha256": "61652bfc1109129d0634f695dbe81352de4342437f91971b321a67ef6331bb18"
+  },
+  {
+    "repository": "Vectorized/solady",
+    "commit": "42af395e631fcc9d640eddf11c57c6f1ca3f9103",
+    "path": "src/utils/SafeTransferLib.sol",
+    "sha256": "86b07c78f78c36117da64449bd89d7ad419026ca4af4749f1f1b7d2173603bcc"
+  },
+  {
+    "repository": "Vectorized/solady",
+    "commit": "42af395e631fcc9d640eddf11c57c6f1ca3f9103",
+    "path": "LICENSE.txt",
+    "sha256": "d6d82ff512a8e99b20c90f754b6bcd7e68225c44a29022cb14d68549f7d6ee44"
+  }
+]

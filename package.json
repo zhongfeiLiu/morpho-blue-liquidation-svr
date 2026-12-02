@@ -1,0 +1,72 @@
+{
+  "name": "morpho-blue-liquidation-bot",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Morpho Blue liquidation bot for Base: direct flashblocks execution and Chainlink SVR (Atlas) solver integration",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "pnpm test:unit",
+    "test:unit": "pnpm build && vitest run --config vitest.unit.config.ts",
+    "test:base-fork": "pnpm build && vitest run apps/client/test/vitest/execution/baseLiquidation.test.ts --testTimeout 120000 --hookTimeout 120000 --maxWorkers 1 --minWorkers 1",
+    "test:base-expansion": "pnpm build && python3 ops/test-base-expansion.py",
+    "lint": "pnpm --filter '@morpho-blue-liquidation-bot/*' lint",
+    "test:liquidity-venues": "pnpm build && vitest --dir apps/liquidity-venues",
+    "test:pricers": "pnpm build && vitest --dir apps/pricers",
+    "test:client": "pnpm build && vitest --dir apps/client",
+    "test:hyperindex": "pnpm --filter @morpho-blue-liquidation-bot/hyperindex test",
+    "build": "pnpm build:config && pnpm --parallel --filter @morpho-blue-liquidation-bot/data-providers --filter @morpho-blue-liquidation-bot/liquidity-venues --filter @morpho-blue-liquidation-bot/pricers build",
+    "build:config": "pnpm --filter @morpho-blue-liquidation-bot/config build",
+    "build:data-providers": "pnpm --filter @morpho-blue-liquidation-bot/data-providers build",
+    "build:liquidity-venues": "pnpm --filter @morpho-blue-liquidation-bot/liquidity-venues build",
+    "build:pricers": "pnpm --filter @morpho-blue-liquidation-bot/pricers build",
+    "deploy:executor": "pnpm build && tsx apps/client/src/deployExecutor.ts",
+    "benchmark:flashblocks": "pnpm build && tsx apps/client/src/benchmarkFlashblocks.ts --env-file=.env",
+    "preflight:flashblocks": "pnpm build && tsx apps/client/src/preflightFlashblocks.ts",
+    "liquidate": "pnpm build && tsx apps/client/src/script.ts --env-file=.env",
+    "skim": "pnpm build && tsx apps/client/src/skim.ts --env-file=.env",
+    "svr:observe": "pnpm build:config && SVR_MODE=observe tsx apps/client/src/svr/script.ts",
+    "svr:public-observe": "pnpm build:config && SVR_MODE=observe tsx apps/client/src/svr/observer.ts",
+    "svr:shadow": "pnpm build:config && SVR_MODE=shadow tsx apps/client/src/svr/script.ts",
+    "svr:run": "pnpm build:config && tsx apps/client/src/svr/script.ts",
+    "test:svr": "pnpm build:config && vitest run --config vitest.unit.config.ts apps/client/test/vitest/svr*.test.ts",
+    "test:atlas": "bash ops/test-atlas-contracts.sh",
+    "svr:prepare-deployment": "pnpm build:config && forge build --root contracts/atlas --offline --force && tsx apps/client/src/svr/prepareDeployment.ts"
+  },
+  "dependencies": {
+    "@morpho-org/blue-sdk": "^5.12.1",
+    "tsx": "^4.19.3",
+    "viem": "^2.46.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^20.9.0",
+    "concurrently": "^9.1.2",
+    "dotenv": "^16.4.7",
+    "eslint": "^9.20.1",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-import-resolver-typescript": "^3.8.3",
+    "eslint-plugin-import-x": "^4.6.1",
+    "eslint-plugin-prettier": "^5.2.3",
+    "prettier": "3.5.1",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.1",
+    "vitest": "^3.0.9"
+  },
+  "engines": {
+    "node": ">=18.14"
+  },
+  "pnpm": {
+    "packageExtensions": {
+      "@uniswap/v4-sdk@*": {
+        "dependencies": {
+          "ethers": "5.7.2"
+        }
+      }
+    }
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "packageManager": "pnpm@11.0.9"
+}
